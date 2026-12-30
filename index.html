@@ -6,7 +6,7 @@
   <title>Fernando F. van der Kraats | Online Highlights, CV &amp; Artist Credentials</title>
   <meta
     name="description"
-    content="Public online highlights, party promotion/ambassador/management work, Professional CV, and Artist Credentials for Fernando F. van der Kraats across Amsterdam, Sint Maarten, and the USA."
+    content="Public online highlights, party promotion/ambassador/management work, Professional CV, Recommendations, and Artist Credentials for Fernando F. van der Kraats across Amsterdam, Sint Maarten, and the USA."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -424,6 +424,145 @@
       justify-content: flex-start;
     }
 
+    /* Recommendations Section */
+    .rec-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .rec-filter-btn {
+      background: var(--bg-elevated);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      padding: 0.42rem 0.95rem;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .rec-filter-btn:hover {
+      border-color: var(--gold-primary);
+      color: var(--gold-light);
+    }
+
+    .rec-filter-btn.is-active {
+      background: var(--gold-primary);
+      color: #08080a;
+      border-color: var(--gold-primary);
+      font-weight: 600;
+    }
+
+    .rec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .rec-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      border-left: 3px solid var(--gold-primary);
+      border-radius: 8px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .rec-card:hover {
+      border-color: var(--gold-primary);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .rec-meta-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.85rem;
+    }
+
+    .rec-org {
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .rec-role {
+      color: var(--gold-primary);
+      font-size: 0.85rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .rec-date {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      padding: 0.2rem 0.65rem;
+      border-radius: 4px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .rec-quote {
+      font-style: italic;
+      color: var(--text-primary);
+      font-size: 0.94rem;
+      line-height: 1.65;
+      margin-bottom: 1rem;
+    }
+
+    .rec-author strong {
+      display: block;
+      color: var(--gold-light);
+      font-size: 0.95rem;
+    }
+
+    .rec-author span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+
+    .rec-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.82rem;
+    }
+
+    .rec-tags {
+      color: var(--text-muted);
+      text-transform: capitalize;
+    }
+
+    .rec-link {
+      color: var(--gold-light);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.45);
+      font-weight: 500;
+    }
+
+    .rec-link:hover {
+      color: var(--gold-primary);
+      border-bottom-color: var(--gold-primary);
+    }
+
     /* Skill & Discipline Tags */
     .skills-grid {
       display: grid;
@@ -513,7 +652,8 @@
         flex-direction: column;
         gap: 0.35rem;
       }
-      .card {
+      .card,
+      .rec-card {
         padding: 1.5rem;
       }
       .section-cta,
@@ -543,6 +683,7 @@
         <a href="#online" class="btn-outline">Online Highlights</a>
         <a href="#promotions" class="btn-outline">Promoter, Ambassador &amp; Manager</a>
         <a href="#professional" class="btn-outline">Professional CV</a>
+        <a href="#recommendations" class="btn-outline">Recommendations</a>
         <a href="#artist" class="btn-outline">Artist Credentials</a>
         <a
           href="https://linktr.ee/iamnandov"
@@ -561,6 +702,7 @@
       <button type="button" class="tab-btn" data-target="online">Online Highlights</button>
       <button type="button" class="tab-btn" data-target="promotions">Promoter &amp; Ambassador</button>
       <button type="button" class="tab-btn" data-target="professional">Professional CV</button>
+      <button type="button" class="tab-btn" data-target="recommendations">Recommendations</button>
       <button type="button" class="tab-btn" data-target="artist">Artist Credentials</button>
       <a href="#contact" class="nav-link">Contact</a>
     </div>
@@ -1035,6 +1177,24 @@
       </article>
     </section>
 
+    <!-- RECOMMENDATIONS SECTION (Add new letters in RECOMMENDATIONS array below) -->
+    <section id="recommendations" class="profile-section" data-category="recommendations">
+      <div class="section-header">
+        <span class="section-tag">Endorsements &amp; References</span>
+        <h2>Recommendation Letters</h2>
+      </div>
+
+      <div class="rec-filters" role="group" aria-label="Filter recommendation letters">
+        <button type="button" class="rec-filter-btn is-active" data-rec-filter="all">All</button>
+        <button type="button" class="rec-filter-btn" data-rec-filter="hospitality">Hospitality &amp; Guest Experience</button>
+        <button type="button" class="rec-filter-btn" data-rec-filter="events">Events &amp; Management</button>
+        <button type="button" class="rec-filter-btn" data-rec-filter="community">Community &amp; Council</button>
+        <button type="button" class="rec-filter-btn" data-rec-filter="arts">Arts &amp; Performance</button>
+      </div>
+
+      <div id="recommendations-grid" class="rec-grid"></div>
+    </section>
+
     <!-- 3. ARTIST CREDENTIALS -->
     <section id="artist" class="profile-section" data-category="artist">
       <div class="section-header">
@@ -1270,7 +1430,7 @@
   </footer>
 
   <script>
-    const validFilters = ['online', 'promotions', 'professional', 'artist'];
+    const validFilters = ['online', 'promotions', 'professional', 'recommendations', 'artist'];
     const tabButtons = document.querySelectorAll('.tab-btn');
     const sections = document.querySelectorAll('.profile-section');
 
@@ -1319,6 +1479,107 @@
         setFilter(hash, false);
       }
     });
+
+    // Recommendation Letters Data & Renderer (add future letters to RECOMMENDATIONS below)
+    const RECOMMENDATIONS = [
+      {
+        id: 'madame-tussauds-tim-krijnen',
+        categories: ['hospitality'],
+        organization: 'Madame Tussauds Amsterdam',
+        roleWorked: 'Experience Champion & Entertainment Host',
+        date: '30 Dec 2026',
+        quote:
+          'Fernando consistently stood out for his enthusiasm and hospitality towards guests, bringing excitement to the work floor and making people feel welcome and seen across thousands of visitors.',
+        recommenderName: 'Tim Krijnen',
+        recommenderTitle: 'Cluster Guest Experience Manager, Madame Tussauds Amsterdam & The Amsterdam Dungeon',
+        pdfUrl: 'assets/recommendations/Letter-of-reccomendation-Fernando-van-der-Kraats.pdf',
+        pdfLabel: 'View Letter (PDF)'
+      }
+      // Future recommendation letters: copy an object above, paste below, and fill in details:
+      // ,{
+      //   id: 'next-role-slug',
+      //   categories: ['events'],
+      //   organization: 'Organization Name',
+      //   roleWorked: 'Your Role',
+      //   date: 'Month Year',
+      //   quote: 'Key quote or summary from the letter.',
+      //   recommenderName: 'Recommender Name',
+      //   recommenderTitle: 'Recommender Title, Organization',
+      //   pdfUrl: 'assets/recommendations/example.pdf',
+      //   pdfLabel: 'View Letter (PDF)'
+      // }
+    ];
+
+    (function initRecommendations() {
+      const grid = document.getElementById('recommendations-grid');
+      const filterBtns = Array.from(document.querySelectorAll('#recommendations .rec-filter-btn'));
+      if (!grid) return;
+
+      function escapeHtml(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function renderRecommendations(activeFilter) {
+        const items =
+          activeFilter === 'all'
+            ? RECOMMENDATIONS
+            : RECOMMENDATIONS.filter(
+                (rec) => Array.isArray(rec.categories) && rec.categories.includes(activeFilter)
+              );
+
+        if (!items.length) {
+          grid.innerHTML =
+            '<article class="rec-card"><p>No recommendation letters listed under this category yet.</p></article>';
+          return;
+        }
+
+        grid.innerHTML = items
+          .map((rec) => {
+            const actionLink = rec.pdfUrl
+              ? `<a class="rec-link" href="${escapeHtml(rec.pdfUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(
+                  rec.pdfLabel || 'View Letter (PDF)'
+                )}</a>`
+              : `<span class="rec-tags">Available upon request</span>`;
+
+            return `
+              <article class="rec-card">
+                <div>
+                  <div class="rec-meta-top">
+                    <span class="rec-org">${escapeHtml(rec.organization)}</span>
+                    <span class="rec-date">${escapeHtml(rec.date || '')}</span>
+                  </div>
+                  ${rec.roleWorked ? `<p class="rec-role">${escapeHtml(rec.roleWorked)}</p>` : ''}
+                  <blockquote class="rec-quote">&ldquo;${escapeHtml(rec.quote)}&rdquo;</blockquote>
+                  <div class="rec-author">
+                    <strong>${escapeHtml(rec.recommenderName)}</strong>
+                    <span>${escapeHtml(rec.recommenderTitle)}</span>
+                  </div>
+                </div>
+                <div class="rec-footer">
+                  <span class="rec-tags">${escapeHtml((rec.categories || []).join(', '))}</span>
+                  ${actionLink}
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-rec-filter') || 'all';
+          filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+          renderRecommendations(filter);
+        });
+      });
+
+      renderRecommendations('all');
+    })();
 
     const canvas = document.getElementById('header-canvas');
     const ctx = canvas ? canvas.getContext('2d') : null;
